@@ -1,0 +1,18 @@
+{
+  "network": "Polkadot Hub mainnet",
+  "chainId": 420420419,
+  "address": "0xd9879d6eeC1b6aA7a553D00907B43bEd921dC6b3",
+  "transactionHash": "0xede15b0a0381185eea18b6326c9264bad490f2ca92496462f0498cb5d5140369",
+  "blockNumber": 23694963,
+  "blockHash": "0xa97b16370f3fa7df0fce478675c5afe0af00e1934b49b871ae66fe610becc67d",
+  "compiler": "0.8.38+commit.1835d247",
+  "openzeppelin": "5.7.0",
+  "evmVersion": "cancun",
+  "optimizerRuns": 200,
+  "sha256": {
+    "source": "e6152b335d9dca0db1dd6142bdbc9da708b269293b3e1852d94c7f569d5cb2bb",
+    "creation": "678b05b3e211e7a0db1a07f3347c2ae440625481b6d873b0723b1f856d2a48ae",
+    "runtimeTemplate": "dcfc31cf0ce48cd591d1c888b43d237d184fbacd2033be1ed037fa20954fc9af",
+    "deployedRuntime": "145421d6cdb7da08c3610efb9cc2463502b9759eea9542e63cd2e3ccca78d2e4"
+  }
+}
