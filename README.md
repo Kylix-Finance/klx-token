@@ -1,77 +1,95 @@
-# Kylix (KLX) on Polkadot Hub
+<p align="center">
+  <img src="assets/klx.png" width="104" height="104" alt="Kylix mint-green ring">
+</p>
+
+<h1 align="center">Kylix · KLX</h1>
+
+<p align="center">
+  <strong>Polkadot Hub mainnet &nbsp; · &nbsp; ERC-20 &nbsp; · &nbsp; 18 decimals</strong>
+</p>
+
+<p align="center">
+  <a href="#add-klx-to-your-wallet">Wallet setup</a> &nbsp; · &nbsp;
+  <a href="#what-holders-can-expect">Token rules</a> &nbsp; · &nbsp;
+  <a href="#official-klx-icons">Official icons</a> &nbsp; · &nbsp;
+  <a href="KlxToken.sol">Contract source</a>
+</p>
 
 **KLX is a standard OpenZeppelin ERC-20 token with minimal customization.**
-Kylix issued one billion KLX at launch. No one can create more. Holders can
-permanently destroy some of their own tokens, so the total supply can fall.
+Kylix issued **1 billion KLX** on 28 November 2026. No one can create more.
+Holders can permanently destroy their own tokens, so the supply can fall.
 
-## How to identify KLX
+## Add KLX to your wallet
 
-If your wallet supports Polkadot Hub and asks you to add a custom token,
-select **Polkadot Hub mainnet** and check the full contract address.
-Other tokens can use the same name and symbol.
+1. Select **Polkadot Hub mainnet** in a compatible wallet.
+2. If KLX is missing, choose **Import token** or **Add custom token**.
+3. Paste this contract address and check the details below.
 
-| Wallet field | Value |
+```text
+0xd9879d6eeC1b6aA7a553D00907B43bEd921dC6b3
+```
+
+| Network | Chain ID | Token name | Symbol | Decimals |
+| --- | --- | --- | --- | --- |
+| Polkadot Hub mainnet | `420420419` | Kylix | **KLX** | 18 |
+
+> [!IMPORTANT]
+> Anyone can copy a token’s name and icon. Check the network and the full
+> address. **Use the address above only to identify KLX.** To send tokens
+> to someone, use their wallet’s receiving address.
+
+## What holders can expect
+
+| Question | How KLX works |
 | --- | --- |
-| Token name | Kylix |
-| Symbol | KLX |
-| Network | Polkadot Hub mainnet (chain ID `420420419`) |
-| Contract address | `0xd9879d6eeC1b6aA7a553D00907B43bEd921dC6b3` |
-| Decimals | 18 |
+| **Can anyone mint more?** | No. All 1,000,000,000 KLX were created at launch. |
+| **Who controls the contract?** | There is no owner, administrator or upgrade mechanism. |
+| **Can transfers be blocked?** | The token has no account blacklist or pause switch. |
+| **What does a transfer cost?** | Send 10 KLX to another wallet and it receives 10 KLX. The network can charge a separate transaction fee. |
+| **What happens if I burn KLX?** | Burning 5 KLX permanently reduces your balance and the total supply by 5 KLX. You can only burn your own tokens. |
+| **Does holding KLX earn interest?** | No. Lending, borrowing and staking are separate from this contract. |
 
-Use this address to identify KLX in a wallet. **Do not send tokens to the
-contract address.** To pay someone, use their receiving address.
+### What does an approval do?
 
-## KLX icons
+An approval gives another address permission to spend up to a limit you choose.
+For example, if you approve **25 KLX** for an app, the approval moves no tokens.
+The app can then transfer up to 25 KLX from your wallet.
 
-![KLX icon](assets/klx-48.png)
+KLX also supports [signed approvals (ERC-2612)](https://eips.ethereum.org/EIPS/eip-2612).
+A compatible app can submit your signature to set that limit.
+**Check who can spend your KLX and how much before you sign**, even if your
+wallet shows no network fee.
 
-The [Kylix token list](https://www.kylix.finance/tokens/kylix.tokenlist.json)
-links the Polkadot Hub contract above to the wallet icon. The icon alone
-cannot identify a token. Check the network and contract address too.
+## Official KLX icons
 
-| Format | Download | Hosted URL |
-| --- | --- | --- |
-| Wallet PNG (256 × 256) | [klx.png](assets/klx.png) | [Wallet icon](https://www.kylix.finance/tokens/klx.png) |
-| Explorer PNG (48 × 48) | [klx-48.png](assets/klx-48.png) | [Explorer icon](https://www.kylix.finance/tokens/klx-48.png) |
-| Scalable vector | [klx.svg](assets/klx.svg) | [Vector icon](https://raw.githubusercontent.com/Kylix-Finance/klx-token/main/assets/klx.svg) |
+<img src="assets/klx-48.png" alt="KLX wallet icon" width="48" height="48" align="left">
 
-## What the token allows
+This repository maintains the original artwork. The
+[Kylix token list](https://www.kylix.finance/tokens/kylix.tokenlist.json)
+pairs the Hub contract with the 256 px wallet icon.
 
-| Question | Answer |
-| --- | --- |
-| How many KLX were issued? | 1,000,000,000 KLX on 28 November 2026. |
-| Can anyone mint more? | No. The code that creates tokens ran once, at launch. |
-| Does anyone have special control? | No. There is no owner or administrator role. The founders have the same token permissions as other holders. |
-| Can Kylix change the rules? | The contract has no upgrade mechanism. |
-| Can Kylix freeze accounts or pause transfers? | No. The token has no blacklist or pause feature. |
-| Does KLX charge a transfer fee? | No. If you send 10 KLX to another wallet, it receives 10 KLX. The network can charge a separate transaction fee. |
-| Can I burn KLX? | Yes. Burning permanently removes KLX from your own balance and the total supply. You cannot burn another holder’s tokens. |
-| Does holding KLX start a loan or earn interest? | No. Lending, borrowing and staking are separate from this token contract. |
+| Use | Format | File in this repository | Direct link |
+| --- | --- | --- | --- |
+| Wallets and apps | PNG · 256 × 256 | [klx.png](assets/klx.png) | [Wallet PNG](https://www.kylix.finance/tokens/klx.png) |
+| Block explorers | PNG · 48 × 48 | [klx-48.png](assets/klx-48.png) | [Explorer PNG](https://www.kylix.finance/tokens/klx-48.png) |
+| Scalable artwork | SVG · vector | [klx.svg](assets/klx.svg) | [Original SVG](https://raw.githubusercontent.com/Kylix-Finance/klx-token/main/assets/klx.svg) |
 
-## How KLX works with wallets and apps
+For a wallet integration, use the hosted PNG links above. The Kylix website
+builds from a [pinned copy of these icons](https://github.com/Kylix-Finance/klx-token/tree/d73bf0bf0d6895591ee6ae77d60a199d13ffdf75/assets),
+so existing links keep working when the repository changes.
+
+## Inside the contract
 
 [ERC-20](https://eips.ethereum.org/EIPS/eip-20) gives wallets and apps a common
-way to check balances, transfer tokens and request permission to spend them.
-KLX uses [OpenZeppelin’s implementation](https://docs.openzeppelin.com/contracts/5.x/api/token/erc20).
-A wallet can support ERC-20 on Polkadot Hub without automatically listing KLX.
+way to read balances, transfer tokens and request spending approvals.
+KLX uses [OpenZeppelin’s implementation](https://docs.openzeppelin.com/contracts/5.x/api/token/erc20)
+and its `ERC20Permit` extension. Each wallet decides which tokens it lists automatically.
 
-An **approval** lets another address, such as an app’s contract, spend up to
-an amount you choose. For example, approving 25 KLX lets that address transfer
-up to 25 KLX from your wallet. The approval itself moves no tokens.
+The [30-line Kylix source file](KlxToken.sol) sets the name and symbol,
+validates the initial recipients, issues the supply and lets holders burn KLX.
 
-KLX also supports **signed approvals** through [ERC-2612](https://eips.ethereum.org/EIPS/eip-2612)
-(`ERC20Permit`). A compatible app can submit your signature to set the spending
-limit. **Check the spender and amount before signing**, even when your wallet
-shows no network fee.
-
-## What Kylix customized
-
-[KlxToken.sol](KlxToken.sol) contains 30 lines, including comments and blank
-lines. It sets the token name and symbol, checks the two recipient addresses,
-splits the initial supply equally and lets holders burn their own KLX.
-OpenZeppelin supplies the standard balance, transfer and approval logic.
-
-## Technical verification
+<details>
+<summary><strong>Deployment record and reproducible build</strong></summary>
 
 | Build and deployment | Value |
 | --- | --- |
@@ -109,4 +127,9 @@ input after removing the last 64 bytes (the two ABI-encoded recipient addresses)
 The second hash covers the compiler's runtime template, before the constructor
 sets immutable values.
 
-The source retains its UNLICENSED designation. No human audited this publication.
+</details>
+
+---
+
+The contract source is public for inspection and retains its `UNLICENSED`
+designation. No human audited this publication.
