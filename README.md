@@ -14,6 +14,7 @@
   <a href="#what-holders-can-expect">Token rules</a> &nbsp; · &nbsp;
   <a href="#official-klx-icons">Official icons</a> &nbsp; · &nbsp;
   <a href="#integration-and-verification">Developer resources</a> &nbsp; · &nbsp;
+  <a href="#security-and-transparency">Security</a> &nbsp; · &nbsp;
   <a href="SECURITY.md">Report a concern</a>
 </p>
 
@@ -168,7 +169,16 @@ This local comparison does not publish source code to a block explorer.
 
 </details>
 
-## Security and contact
+## Security and transparency
+
+| What would you like to check? | Where to look |
+| --- | --- |
+| Can anyone create more KLX or spend my tokens? | Read the [token rules](#what-holders-can-expect) or [verify the deployed contract](#verify-klx-yourself). |
+| What could happen to my money if I deposit or borrow? | Explore the [Kylix lending risk checks](https://github.com/Kylix-Finance/kylix-security-checks) and the examples you can repeat. |
+| Which checks passed and what remains untested? | Read the [published security reports](https://github.com/Kylix-Finance/kylix-security-checks/releases) and their limits. |
+
+Kylix designs and runs the lending checks. They cover the lending app and
+do not provide an independent audit of KLX or a guarantee against loss.
 
 For a suspected security problem, [report it privately](SECURITY.md).
 For general information, visit [www.kylix.finance](https://www.kylix.finance/).
