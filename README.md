@@ -9,10 +9,12 @@
 </p>
 
 <p align="center">
+  <a href="https://www.kylix.finance/">Kylix website</a> &nbsp; · &nbsp;
   <a href="#add-klx-to-your-wallet">Wallet setup</a> &nbsp; · &nbsp;
   <a href="#what-holders-can-expect">Token rules</a> &nbsp; · &nbsp;
   <a href="#official-klx-icons">Official icons</a> &nbsp; · &nbsp;
-  <a href="KlxToken.sol">Contract source</a>
+  <a href="#integration-and-verification">Developer resources</a> &nbsp; · &nbsp;
+  <a href="SECURITY.md">Report a concern</a>
 </p>
 
 **KLX is a standard OpenZeppelin ERC-20 token with minimal customization.**
@@ -78,7 +80,18 @@ For a wallet integration, use the hosted PNG links above. The Kylix website
 builds from a [pinned copy of these icons](https://github.com/Kylix-Finance/klx-token/tree/d73bf0bf0d6895591ee6ae77d60a199d13ffdf75/assets),
 so existing links keep working when the repository changes.
 
-## Inside the contract
+## Integration and verification
+
+| I want to… | Start here |
+| --- | --- |
+| Add KLX to a wallet or exchange | [Token metadata](kylix.tokenlist.json) · [Live token list](https://www.kylix.finance/tokens/kylix.tokenlist.json) · [Icons](#official-klx-icons) |
+| Connect an app to KLX | [Contract ABI](KlxToken.abi.json) lists the functions, events and errors an app can use. |
+| Inspect the token rules | [Solidity source](KlxToken.sol) · [Automated tests](test/KlxToken.t.sol) |
+| Check what was deployed | [Hub deployment record](deployment.json) includes the contract address, block, transaction and SHA-256 hashes. |
+| Reproduce the build | [Build script](scripts/build.mjs) · [Local test runner](scripts/test.sh) · [Read-only Hub check](scripts/check-hub.mjs) |
+| Report a security concern | [Private reporting instructions](SECURITY.md) |
+
+### Inside the contract
 
 [ERC-20](https://eips.ethereum.org/EIPS/eip-20) gives wallets and apps a common
 way to read balances, transfer tokens and request spending approvals.
@@ -88,48 +101,77 @@ and its `ERC20Permit` extension. Each wallet decides which tokens it lists autom
 The [30-line Kylix source file](KlxToken.sol) sets the name and symbol,
 validates the initial recipients, issues the supply and lets holders burn KLX.
 
+### Verify KLX yourself
+
+The checks run from a clone of this repository. You do not need a wallet,
+a funded account or a private key.
+
 <details>
-<summary><strong>Deployment record and reproducible build</strong></summary>
+<summary><strong>1 · Rebuild the contract and check the published files</strong></summary>
 
-| Build and deployment | Value |
-| --- | --- |
-| OpenZeppelin Contracts | 5.7.0 |
-| Solidity compiler | 0.8.38 |
-| Deployment block | 23,694,963 |
-| Deployment transaction | `0xede15b0a0381185eea18b6326c9264bad490f2ca92496462f0498cb5d5140369` |
+Use Node.js 22, npm and native [Solidity 0.8.38](https://github.com/argotorg/solidity/releases/tag/v0.8.38)
+(`0.8.38+commit.1835d247`). Put `solc` on your PATH. From the repository root, run
 
-### Reproduce the creation bytecode
-
-Run from the repository root with Bash, native solc 0.8.38+commit.1835d247,
-npm, jq, xxd and sha256sum. The build uses OpenZeppelin Contracts 5.7.0.
-
-```bash
-set -euo pipefail
-work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
-npm install --prefix "$work" --ignore-scripts --no-audit --no-fund @openzeppelin/contracts@5.7.0
-solc --base-path . --include-path "$work/node_modules" --evm-version cancun \
-  --optimize --optimize-runs 200 --no-cbor-metadata --metadata-hash none \
-  --combined-json bin,bin-runtime KlxToken.sol > "$work/build.json"
-for field in bin bin-runtime; do
-  jq -er --arg field "$field" '.contracts["KlxToken.sol:KlxToken"][$field]' "$work/build.json" |
-    xxd -r -p > "$work/$field"
-done
-cd "$work"
-sha256sum --check <<'HASHES'
-678b05b3e211e7a0db1a07f3347c2ae440625481b6d873b0723b1f856d2a48ae  bin
-dcfc31cf0ce48cd591d1c888b43d237d184fbacd2033be1ed037fa20954fc9af  bin-runtime
-HASHES
+```sh
+npm ci --ignore-scripts
+npm run build
 ```
 
-Both checks should print `OK`. Compare the creation bytecode with the deployment
-input after removing the last 64 bytes (the two ABI-encoded recipient addresses).
-The second hash covers the compiler's runtime template, before the constructor
-sets immutable values.
+Installation retrieves the locked OpenZeppelin Contracts 5.7.0 package.
+The build runs locally and compares the token metadata, source, ABI, creation
+bytecode and runtime template with the published files. Look for `OK`.
+The compiled artifact is written to `build/KlxToken.json`.
+
+The compiler targets Cancun with 200 optimizer runs, via IR disabled and
+no appended CBOR metadata. The [deployment record](deployment.json) lists
+the expected hashes. The runtime template is the compiled code before
+the constructor fills in values such as the contract address and chain ID.
 
 </details>
 
----
+<details>
+<summary><strong>2 · Run the token tests offline</strong></summary>
+
+After installation, use Bash and [Foundry](https://getfoundry.sh/) with
+`forge` and `solc` on your PATH.
+
+```sh
+npm test
+```
+
+This repeats the build checks and runs six local tests covering the token
+identity, initial supply, recipient checks, transfers, burning, spending
+limits and signed approvals. The transfer and burn test tries 256 amounts.
+All test accounts and signatures are local fixtures.
+
+</details>
+
+<details>
+<summary><strong>3 · Compare the build with Polkadot Hub mainnet</strong></summary>
+
+After installation, run the optional online check.
+
+```sh
+npm run verify:hub
+```
+
+The script makes read-only requests to `https://eth-rpc.polkadot.io/`.
+It checks chain ID `420420419`, the creation transaction and its successful
+receipt at block **23,694,963**. It compares the compiled creation code
+with the transaction input, excluding the two constructor arguments.
+
+The script also checks the full deployed code against the recorded hash
+at a finalized block. It then clears only the immutable fields identified
+by the compiler and compares the result with the runtime template.
+A successful run prints `OK` and the finalized block number.
+This local comparison does not publish source code to a block explorer.
+
+</details>
+
+## Security and contact
+
+For a suspected security problem, [report it privately](SECURITY.md).
+For general information, visit [www.kylix.finance](https://www.kylix.finance/).
 
 The contract source is public for inspection and retains its `UNLICENSED`
 designation. No human audited this publication.

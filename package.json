@@ -3,5 +3,20 @@
   "version": "1.0.0",
   "private": true,
   "license": "UNLICENSED",
-  "files": ["assets", "KlxToken.sol"]
+  "files": [
+    "assets",
+    "KlxToken.sol",
+    "KlxToken.abi.json",
+    "kylix.tokenlist.json",
+    "deployment.json"
+  ],
+  "homepage": "https://www.kylix.finance/",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && bash scripts/test.sh",
+    "verify:hub": "npm run build && node scripts/check-hub.mjs"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.7.0"
+  }
 }

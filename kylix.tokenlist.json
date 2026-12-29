@@ -1,0 +1,19 @@
+{
+  "name": "Kylix",
+  "timestamp": "2026-11-28T00:36:48Z",
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  },
+  "tokens": [
+    {
+      "chainId": 420420419,
+      "address": "0xd9879d6eeC1b6aA7a553D00907B43bEd921dC6b3",
+      "name": "Kylix",
+      "symbol": "KLX",
+      "decimals": 18,
+      "logoURI": "https://www.kylix.finance/tokens/klx.png"
+    }
+  ]
+}
