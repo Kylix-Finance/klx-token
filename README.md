@@ -26,7 +26,6 @@ contract address.** To pay someone, use their receiving address.
 | Question | Answer |
 | --- | --- |
 | How many KLX were issued? | 1,000,000,000 KLX on 28 November 2026. |
-| Who received them? | Each of the two founders’ addresses received 500,000,000 KLX. These were the opening balances. |
 | Can anyone mint more? | No. The code that creates tokens ran once, at launch. |
 | Does anyone have special control? | No. There is no owner or administrator role. The founders have the same token permissions as other holders. |
 | Can Kylix change the rules? | The contract has no upgrade mechanism. |
