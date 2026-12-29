@@ -1,0 +1,7 @@
+{
+  "name": "@kylix-finance/klx-token",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "files": ["assets", "KlxToken.sol"]
+}
