@@ -21,6 +21,20 @@ Other tokens can use the same name and symbol.
 Use this address to identify KLX in a wallet. **Do not send tokens to the
 contract address.** To pay someone, use their receiving address.
 
+## KLX icons
+
+![KLX icon](assets/klx-48.png)
+
+The [Kylix token list](https://www.kylix.finance/tokens/kylix.tokenlist.json)
+links the Polkadot Hub contract above to the wallet icon. The icon alone
+cannot identify a token. Check the network and contract address too.
+
+| Format | Download | Hosted URL |
+| --- | --- | --- |
+| Wallet PNG (256 × 256) | [klx.png](assets/klx.png) | [Wallet icon](https://www.kylix.finance/tokens/klx.png) |
+| Explorer PNG (48 × 48) | [klx-48.png](assets/klx-48.png) | [Explorer icon](https://www.kylix.finance/tokens/klx-48.png) |
+| Scalable vector | [klx.svg](assets/klx.svg) | [Vector icon](https://raw.githubusercontent.com/Kylix-Finance/klx-token/main/assets/klx.svg) |
+
 ## What the token allows
 
 | Question | Answer |
