@@ -1,14 +1,73 @@
 # Kylix (KLX) on Polkadot Hub
 
-[KlxToken.sol](KlxToken.sol) is the token contract for chain ID 420420419.
-The [deployment transaction](https://blockscout.polkadot.io/tx/0xede15b0a0381185eea18b6326c9264bad490f2ca92496462f0498cb5d5140369)
-created [0xd9879d6eeC1b6aA7a553D00907B43bEd921dC6b3](https://blockscout.polkadot.io/address/0xd9879d6eeC1b6aA7a553D00907B43bEd921dC6b3).
+**KLX is a standard OpenZeppelin ERC-20 token with minimal customization.**
+Kylix issued one billion KLX at launch. No one can create more. Holders can
+permanently destroy some of their own tokens, so the total supply can fall.
 
-The constructor issues 1,000,000,000 KLX with 18 decimals and splits them equally
-between two recipients. Holders can burn their own tokens, reducing total supply.
-The contract exposes no mint function after construction.
+## How to identify KLX
 
-## Reproduce the creation bytecode
+If your wallet supports Polkadot Hub and asks you to add a custom token,
+select **Polkadot Hub mainnet** and check the full contract address.
+Other tokens can use the same name and symbol.
+
+| Wallet field | Value |
+| --- | --- |
+| Token name | Kylix |
+| Symbol | KLX |
+| Network | Polkadot Hub mainnet (chain ID `420420419`) |
+| Contract address | `0xd9879d6eeC1b6aA7a553D00907B43bEd921dC6b3` |
+| Decimals | 18 |
+
+Use this address to identify KLX in a wallet. **Do not send tokens to the
+contract address.** To pay someone, use their receiving address.
+
+## What the token allows
+
+| Question | Answer |
+| --- | --- |
+| How many KLX were issued? | 1,000,000,000 KLX on 28 November 2026. |
+| Who received them? | Each of the two founders’ addresses received 500,000,000 KLX. These were the opening balances. |
+| Can anyone mint more? | No. The code that creates tokens ran once, at launch. |
+| Does anyone have special control? | No. There is no owner or administrator role. The founders have the same token permissions as other holders. |
+| Can Kylix change the rules? | The contract has no upgrade mechanism. |
+| Can Kylix freeze accounts or pause transfers? | No. The token has no blacklist or pause feature. |
+| Does KLX charge a transfer fee? | No. If you send 10 KLX to another wallet, it receives 10 KLX. The network can charge a separate transaction fee. |
+| Can I burn KLX? | Yes. Burning permanently removes KLX from your own balance and the total supply. You cannot burn another holder’s tokens. |
+| Does holding KLX start a loan or earn interest? | No. Lending, borrowing and staking are separate from this token contract. |
+
+## How KLX works with wallets and apps
+
+[ERC-20](https://eips.ethereum.org/EIPS/eip-20) gives wallets and apps a common
+way to check balances, transfer tokens and request permission to spend them.
+KLX uses [OpenZeppelin’s implementation](https://docs.openzeppelin.com/contracts/5.x/api/token/erc20).
+A wallet can support ERC-20 on Polkadot Hub without automatically listing KLX.
+
+An **approval** lets another address, such as an app’s contract, spend up to
+an amount you choose. For example, approving 25 KLX lets that address transfer
+up to 25 KLX from your wallet. The approval itself moves no tokens.
+
+KLX also supports **signed approvals** through [ERC-2612](https://eips.ethereum.org/EIPS/eip-2612)
+(`ERC20Permit`). A compatible app can submit your signature to set the spending
+limit. **Check the spender and amount before signing**, even when your wallet
+shows no network fee.
+
+## What Kylix customized
+
+[KlxToken.sol](KlxToken.sol) contains 30 lines, including comments and blank
+lines. It sets the token name and symbol, checks the two recipient addresses,
+splits the initial supply equally and lets holders burn their own KLX.
+OpenZeppelin supplies the standard balance, transfer and approval logic.
+
+## Technical verification
+
+| Build and deployment | Value |
+| --- | --- |
+| OpenZeppelin Contracts | 5.7.0 |
+| Solidity compiler | 0.8.38 |
+| Deployment block | 23,694,963 |
+| Deployment transaction | `0xede15b0a0381185eea18b6326c9264bad490f2ca92496462f0498cb5d5140369` |
+
+### Reproduce the creation bytecode
 
 Run from the repository root with Bash, native solc 0.8.38+commit.1835d247,
 npm, jq, xxd and sha256sum. The build uses OpenZeppelin Contracts 5.7.0.
