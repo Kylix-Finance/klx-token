@@ -111,7 +111,19 @@ a funded account or a private key.
 <summary><strong>1 · Rebuild the contract and check the published files</strong></summary>
 
 Use Node.js 22, npm and native [Solidity 0.8.38](https://github.com/argotorg/solidity/releases/tag/v0.8.38)
-(`0.8.38+commit.1835d247`). Put `solc` on your PATH. From the repository root, run
+(`0.8.38+commit.1835d247`). Put `solc` on your PATH. On x86-64 Linux, run
+these commands from the repository root to download it, check its hash and
+use it in the current terminal.
+
+```sh
+mkdir -p build/bin &&
+curl -fL -o build/bin/solc https://github.com/argotorg/solidity/releases/download/v0.8.38/solc-static-linux &&
+echo "65c3180a336eabb6bdc4bbd49cc405aeb233976964ae6c11fba2a6c8be8f3243  build/bin/solc" | sha256sum -c &&
+chmod +x build/bin/solc &&
+export PATH="$PWD/build/bin:$PATH"
+```
+
+Then, from the repository root, run
 
 ```sh
 npm ci --ignore-scripts

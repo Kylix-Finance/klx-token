@@ -11,8 +11,16 @@ assert.deepEqual(list.tokens, [{
   decimals: 18, logoURI: "https://www.kylix.finance/tokens/klx.png"
 }]);
 assert.equal(json("node_modules/@openzeppelin/contracts/package.json").version, record.openzeppelin);
-assert.ok(execFileSync("solc", ["--version"], { encoding: "utf8" })
-  .includes("Version: " + record.compiler + "."), "Check the native solc version");
+let solcVersion;
+try {
+  solcVersion = execFileSync("solc", ["--version"], { encoding: "utf8" });
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+  console.error(`solc was not found on your PATH. Install Solidity ${record.compiler} (see README.md).`);
+  process.exit(1);
+}
+assert.ok(solcVersion.includes("Version: " + record.compiler + "."),
+  `Expected solc ${record.compiler}, found:\n${solcVersion}`);
 
 const source = readFileSync("KlxToken.sol", "utf8");
 const input = {

@@ -11,6 +11,9 @@
     "deployment.json"
   ],
   "homepage": "https://www.kylix.finance/",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "npm run build && bash scripts/test.sh",
