@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
+command -v forge >/dev/null || {
+  echo "forge was not found on your PATH. Install Foundry (see README.md)." >&2
+  exit 1
+}
 # Use only this repository's source and tests in an isolated Foundry project.
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
